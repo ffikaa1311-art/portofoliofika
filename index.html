@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Fika Khoirunisa</title>
+    <style>
+        /* --- Base Setup --- */
+        body {
+            background-color: rgb(208, 186, 211); 
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding-top: 50px;
+            color: #4A4A4A;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Header Section --- */
+        .full-header {
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, rgb(208, 186, 211), #E6E6FA 100%);
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 20px;
+            object-fit: cover;
+            border: 8px solid white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.05);
+        }
+
+      .full-header h1 {
+    margin: 0;
+    font-size: 3em;
+    color: #5d4468;
+    opacity: 0; /* Mulai dari transparan */
+    animation: munculHalus 1.5s ease-out forwards;
+}
+
+/* Animasi Muncul dari Bawah ke Atas */
+@keyframes munculHalus {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+        .full-header p {
+            font-size: 1.2em;
+            color: #795e85;
+            margin-bottom: 30px;
+        }
+
+        /* --- Navigation --- */
+        .nav {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav a {
+            padding: 12px 25px;
+            text-decoration: none;
+            color: #5d4468;
+            background: white;
+            border-radius: 30px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .nav a:hover {
+            background: #D1D1F7;
+            transform: translateY(-3px);
+        }
+
+        /* --- Main Container --- */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .section {
+            display: none;
+            background-color: white;
+            padding: 30px;
+            margin-top: 10px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-left: 8px solid #D1D1F7;
+            animation: slideIn 0.6s ease-out forwards;
+        }
+
+        .section:target {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 { 
+            color: #5d4468; 
+            border-bottom: 2px solid #F3E5F5; 
+            padding-bottom: 10px; 
+        }
+
+        /* --- Slider & Summary Styling --- */
+        summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            padding: 12px;
+            background: #F3E5F5;
+            font-weight: bold;
+            color: #5d4468;
+            border-radius: 12px;
+            list-style: none;
+        }
+
+        summary::-webkit-details-marker { display: none; }
+
+        .slider-container {
+            width: 100%;
+            max-width: 450px;
+            margin: 20px auto;
+            overflow: hidden;
+            border-radius: 15px;
+            background: #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .slider-wrapper {
+            display: flex;
+            width: 300%; 
+            animation: geser3Foto 9s infinite ease-in-out;
+        }
+
+        .slide {
+            width: 100%;
+            text-align: center;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .caption {
+            padding: 10px;
+            font-size: 13px;
+            color: #666;
+            background: #fff;
+        }
+
+        @keyframes geser3Foto {
+            0%, 28% { transform: translateX(0); }
+            33%, 61% { transform: translateX(-33.33%); }
+            66%, 94% { transform: translateX(-66.66%); }
+            100% { transform: translateX(0); }
+        }
+
+        /* --- Skills Grid --- */
+        .skill-grid {
+            display: flex; 
+            flex-wrap: wrap; 
+            gap: 15px; 
+            justify-content: center;
+        }
+
+        .skill-card {
+            background: #F3E5F5; 
+            border-radius: 15px; 
+            width: 200px; 
+            padding: 15px; 
+            border: 1px solid #D1D1F7;
+            transition: 0.3s;
+        }
+
+        .skill-card summary {
+            background: transparent;
+            display: block;
+            text-align: center;
+        }
+
+        .progress-bar {
+            background: #fff; 
+            height: 8px; 
+            border-radius: 10px; 
+            overflow: hidden; 
+            margin-top: 5px;
+        }
+
+        .progress-fill {
+            background: #7469b6; 
+            height: 100%;
+            border-radius: 10px;
+        }
+
+        /* --- Buttons & Footer --- */
+        .btn-kontak {
+            display: inline-block;
+            background-color: #F3E5F5;
+            color: #6e5379;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 20px;
+            margin: 10px;
+            font-weight: bold;
+            border: 1px solid #D1D1F7;
+            transition: 0.3s; 
+        }
+
+        .btn-kontak:hover {
+            background: #D1D1F7; 
+            transform: translateY(-3px); 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        footer {
+            text-align: center; 
+            padding: 40px 20px; 
+            font-size: 12px; 
+            color: #8e44ad;
+        }
+    </style>
+</head>
+<body>
+
+<div class="full-header">
+    <img src="fika.jpg" alt="Fika" class="profile-img">
+    <h1>Fika Khoirunisa</h1>
+    <p>Student | Junior Web Developer</p>
+    
+    <div class="nav">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="section" id="about">
+        <h2>About Me</h2>
+        <p>Hai, saya Fika! 👋 Saya seorang pelajar yang saat ini sedang menikmati perjalanan baru di dunia web dan desain. Ternyata, menyusun kode itu hampir sama dengan kegiatan Pramuka yang saya ikuti: butuh ketelitian, kesabaran, dan kerja sama tim.</p>
+        
+        <details style="margin-top: 20px; border: 1px solid #D1D1F7; border-radius: 12px; overflow: hidden;">
+            <summary>
+                <span>⚜️ Peserta Raimuna Daerah (Raida)</span>
+                <span style="font-size: 11px; font-weight: normal;">Lihat Detail ▾</span>
+            </summary>
+            
+            <div style="padding: 15px;">
+                <p>Aktif dalam kegiatan kepramukaan dan bangga telah terpilih menjadi Peserta Raimuna Daerah Jawa Tengah tahun 2025.</p>
+                <b>Pengalaman:</b> Kepemimpinan, Kerja Tim, & Kedisiplinan.
+
+                <details style="margin-top: 15px; border-top: 1px dashed #D1D1F7; padding-top: 10px;">
+                    <summary style="background: transparent; padding: 5px 0;">
+                       <span style="color: #8E44AD;">📸 Jejak Dokumentasi</span>
+                       <span style="font-size: 11px; font-weight: normal;">Lihat Detail ▾</span>
+                    </summary>
+                    
+                    <div class="slider-container">
+                        <div class="slider-wrapper">
+                            <div class="slide">
+                                <img src="jateng.jpg">
+                                <div class="caption">Jateng Kebanggaan</div>
+                            </div>
+                            <div class="slide">
+                                <img src="kontingen.jpg">
+                                <div class="caption">Kontingen Kendal</div>
+                            </div>
+                            <div class="slide">
+                                <img src="kegiatan.jpg">
+                                <div class="caption">Momen Kegiatan</div>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </details>
+    </div>
+
+   <div class="section" id="skills">
+        <h2>Skills</h2>
+        <p style="font-size: 12px; color: #8e44ad; font-style: italic; text-align: center;">(Klik kotak untuk detail progres)</p>
+        
+        <div class="skill-grid">
+            <details class="skill-card">
+                <summary style="list-style: none; text-align: center;">
+                    <span style="font-size: 25px;">📄</span>
+                    <div style="font-weight: bold; color: #5d4468;">Microsoft Office</div>
+                </summary>
+                <div style="margin-top: 10px; font-size: 11px;">
+                    <p>Penguasaan: 75%</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 75%;"></div>
+                    </div>
+                </div>
+            </details>
+
+            <details class="skill-card">
+                <summary style="list-style: none; text-align: center;">
+                    <span style="font-size: 25px;">💻</span>
+                    <div style="font-weight: bold; color: #5d4468;">Web Dev</div>
+                </summary>
+                <div style="margin-top: 10px; font-size: 11px;">
+                    <p>Penguasaan: 35%</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 35%;"></div>
+                    </div>
+                </div>
+            </details>
+
+            <details class="skill-card">
+                <summary style="list-style: none; text-align: center;">
+                    <span style="font-size: 25px;">✍️</span>
+                    <div style="font-weight: bold; color: #5d4468;">WordPress</div>
+                </summary>
+                <div style="margin-top: 10px; font-size: 11px;">
+                    <p>Penguasaan: 50%</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 50%;"></div>
+                    </div>
+                </div>
+            </details>
+        </div>
+    </div>
+
+    <div class="section" id="contact">
+        <h2>Get In Touch</h2>
+        <p style="text-align: center;">Punya pertanyaan atau sekadar ingin menyapa? Yuk, ngobrol di sini!✨</p>
+<div style="text-align: center; margin-top: 20px;">
+    <a href="https://instagram.com/f.ikaouu" class="btn-kontak" target="_blank">Instagram</a>
+    <a href="mailto:fikakhoirunisa13@gmail.com" class="btn-kontak">Email Me</a>
+</div>
+    </div>
+</div>
+
+<footer>
+    &copy; 2026 Fika Khoirunisa - Portfolio PKL
+</footer>
+
+</body>
+</html>
